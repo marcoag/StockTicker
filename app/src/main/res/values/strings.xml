@@ -113,6 +113,7 @@
   <string name="your_position">Your position</string>
   <string name="movements">Movements</string>
   <string name="realized_total">Realized total</string>
+  <string name="realized_gain">Realized gain</string>
   <string name="not_enough_shares">You only own %1$s shares</string>
   <string name="remove_movement">Remove movement</string>
   <string name="done">Done</string>

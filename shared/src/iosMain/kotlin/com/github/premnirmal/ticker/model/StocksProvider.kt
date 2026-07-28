@@ -389,9 +389,12 @@ class StocksProvider(
     }
 
     override suspend fun cleanup() {
-        val quotes = storage.readQuotes().map { it.symbol }
-        val toRemove = quotes.filterNot { tickerSet.contains(it) }
-        storage.removeQuotesBySymbol(toRemove)
+        ledgerMutex.withLock {
+            val tickers = lock.withLock { tickerSet.toSet() }
+            val quotes = storage.readQuotes().map { it.symbol }
+            val toRemove = quotes.filterNot { tickers.contains(it) }
+            storage.removeQuotesBySymbol(toRemove)
+        }
     }
 
     override suspend fun fetchStock(ticker: String, allowCache: Boolean): FetchResult<Quote> =

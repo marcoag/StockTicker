@@ -439,6 +439,7 @@ private val iosQuoteDetailStrings = QuoteDetailStrings(
     dayChangeAmount = "Day change",
     alertAbove = "Alert above",
     alertBelow = "Alert below",
+    realizedGain = "Realized gain",
 )
 
 /**
